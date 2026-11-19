@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StoreOS Audit Card</title>
+    <style>
+        :root {
+            --bg-color: #e5e8ef;
+            --card-bg: rgba(255, 255, 255, 0.4);
+            --accent-red: #ef4444;
+            --text-main: #111827;
+            --text-muted: #4b5563;
+            --border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .audit-card {
+            background-color: var(--card-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 40px;
+            width: 500px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05), inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 20px;
+        }
+
+        .brand-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .brand-logo {
+            width: 48px;
+            height: 48px;
+            border-radius: 8px;
+            object-fit: cover;
+            border: 1px solid var(--border-color);
+            background: var(--bg-color);
+        }
+
+        .brand-info h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .brand-info p {
+            margin: 5px 0 0 0;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .score-box {
+            text-align: right;
+        }
+
+        .score-value {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--accent-red);
+            line-height: 1;
+        }
+
+        .score-label {
+            font-size: 12px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 4px;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .metric {
+            background: rgba(255, 255, 255, 0.3);
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .metric-label {
+            font-size: 12px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .metric-value {
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .metric-value.red {
+            display: inline-block;
+            background: #FFEAEE;
+            color: #D82C0D;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-top: 2px;
+        }
+
+        .metric-value.leak {
+            color: #D82C0D;
+            display: flex;
+            align-items: center;
+        }
+
+        .metric-value.leak::before {
+            content: "";
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            margin-right: 6px;
+            background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%23D82C0D'%3E%3Cpath fill-rule='evenodd' d='M10 3a1 1 0 011 1v9.586l3.293-3.293a1 1 0 111.414 1.414l-5 5a1 1 0 01-1.414 0l-5-5a1 1 0 111.414-1.414L9 13.586V4a1 1 0 011-1z' clip-rule='evenodd'/%3E%3C/svg%3E");
+            background-size: contain;
+            background-repeat: no-repeat;
+        }
+
+        .bottlenecks-section h3, .quick-wins-section h3 {
+            font-size: 14px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 8px;
+        }
+
+        .list-items {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .list-items li {
+            position: relative;
+            padding-left: 26px;
+            margin-bottom: 12px;
+            font-size: 14px;
+            line-height: 1.5;
+            color: #202223;
+            font-weight: 500;
+        }
+
+        .bottlenecks-section .list-items li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 2px;
+            width: 16px;
+            height: 16px;
+            background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%23D82C0D'%3E%3Cpath d='M11.414 10l4.293-4.293a.999.999 0 10-1.414-1.414L10 8.586 5.707 4.293a.999.999 0 10-1.414 1.414L8.586 10l-4.293 4.293a.999.999 0 101.414 1.414L10 11.414l4.293 4.293a.999.999 0 101.414-1.414L11.414 10z'/%3E%3C/svg%3E");
+            background-size: contain;
+            background-repeat: no-repeat;
+        }
+
+        .quick-wins-section .list-items li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 2px;
+            width: 16px;
+            height: 16px;
+            background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%23008060'%3E%3Cpath d='M8.293 14.707a.999.999 0 01-1.414 0l-4-4a.999.999 0 111.414-1.414L8 12.586l7.293-7.293a.999.999 0 111.414 1.414l-8 8z'/%3E%3C/svg%3E");
+            background-size: contain;
+            background-repeat: no-repeat;
+        }
+
+        .footer {
+            margin-top: 30px;
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        [contenteditable]:focus {
+            outline: none;
+            background: rgba(0, 0, 0, 0.03);
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="audit-card">
+        <div class="header">
+            <div class="brand-header">
+                <img class="brand-logo" src="https://ui-avatars.com/api/?name=E4&background=000&color=fff&size=128" alt="Euphoria4L Logo">
+                <div class="brand-info">
+                    <h1 contenteditable="true">Euphoria4L</h1>
+                    <p contenteditable="true">euphoria4l.com</p>
+                </div>
+            </div>
+            <div class="score-box">
+                <div class="score-value" id="score-value" contenteditable="true">60 / 100</div>
+                <div class="score-label">Conversion Index</div>
+            </div>
+        </div>
+
+        <div class="metrics-grid">
+            <div class="metric">
+                <div class="metric-label">Performance Rating</div>
+                <div class="metric-value red" id="perf-rating" contenteditable="true" style="color: #b45309; background: #fef3c7;">FAIR</div>
+            </div>
+            <div class="metric">
+                <div class="metric-label">Est. Revenue Leak</div>
+                <div class="metric-value leak" id="rev-leak" contenteditable="true">$5,000 - $9,000 / mo</div>
+            </div>
+        </div>
+
+        <div class="bottlenecks-section">
+            <h3>Top Bottlenecks</h3>
+            <ul class="list-items" contenteditable="true">
+                <li>Heavy unoptimized collection images causing sluggish mobile browsing</li>
+                <li>Missing scarcity triggers (low stock alerts) on high-traffic product pages</li>
+                <li>Checkout flow has hidden friction points increasing cart abandonment</li>
+            </ul>
+        </div>
+        
+        <br>
+
+        <div class="quick-wins-section">
+            <h3>StoreOS Quick Wins</h3>
+            <ul class="list-items" contenteditable="true">
+                <li>Compress and lazy-load collection assets for instant mobile rendering</li>
+                <li>Add real-time inventory threshold alerts to drive urgency</li>
+                <li>Streamline cart-to-checkout sequence into a seamless one-click flow</li>
+            </ul>
+        </div>
+
+        <div class="footer">
+            LOVOSON STOREOS • FRACTIONAL OPS
+        </div>
+    </div>
+</body>
+</html>

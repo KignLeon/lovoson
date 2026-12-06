@@ -134,12 +134,31 @@
       transition: transform 0.2s ease;
     }
     .nav-dropdown:hover .nav-dropdown-trigger .chevron-icon { transform: rotate(180deg); }
-      h1 { font-size: 2.3rem !important; line-height: 1.3; }
+
+    /* VSL Hero — larger headline & tighter spacing above video */
+    .vsl-hero-headline {
+      font-size: clamp(2.85rem, 5.6vw, 4.5rem) !important;
+      line-height: 1.12 !important;
+      letter-spacing: -0.03em !important;
+    }
+    #vsl-hero {
+      padding-top: 2.25rem !important;
+      padding-bottom: 1.5rem !important;
+    }
+    #video {
+      padding-top: 0 !important;
+      padding-bottom: 1.5rem !important;
+    }
+
+    @media (max-width: 768px) {
+      h1 { font-size: 2.3rem !important; line-height: 1.25; }
       h2 { font-size: 1.8rem !important; line-height: 1.35; }
       h3 { font-size: 1.3rem; }
       p { font-size: 0.95rem; }
       .button-glow, .button-outline { padding: 0.75rem 1.5rem; font-size: 0.95rem; }
-      section { padding-top: 4rem !important; padding-bottom: 4rem !important; }
+      section { padding-top: 3rem !important; padding-bottom: 3rem !important; }
+      #vsl-hero { padding-top: 1.5rem !important; padding-bottom: 1.25rem !important; }
+      #video { padding-top: 0 !important; padding-bottom: 1.25rem !important; }
     }
 
     /* Team Carousel (Mobile Only) */
@@ -175,7 +194,7 @@
 
     /* VSL Hero — center on mobile */
     @media (max-width: 768px) {
-      .vsl-hero-headline { font-size: 2rem !important; }
+      .vsl-hero-headline { font-size: 2.35rem !important; line-height: 1.16 !important; }
       .vsl-hero-ctas { flex-direction: column !important; align-items: center !important; }
       .vsl-hero-ctas > * { width: 100%; max-width: 320px; text-align: center; justify-content: center; }
     }
@@ -257,17 +276,15 @@
     <main class="max-w-7xl mx-auto px-8 md:px-12">
 
         <!-- ===== SECTION 1: HERO ===== -->
-        <section class="text-center py-6 md:py-10 reveal" id="vsl-hero">
+        <section class="text-center pt-8 pb-5 md:pt-10 md:pb-6 reveal" id="vsl-hero">
             <div class="max-w-5xl mx-auto">
             <h1 class="vsl-hero-headline">
                 Your Website Is Losing You Leads.<br>
                 <span class="gradient-line">Let Us Show You Where.</span>
             </h1>
-            <div class="mt-6 flex justify-center">
-                <a href="#video" class="vsl-cta-ghost">
-                    <i class="fa-solid fa-play"></i> Watch First (2 min)
-                </a>
-            </div>
+            <p class="mt-4 text-base md:text-xl text-slate-600 text-center max-w-2xl mx-auto leading-relaxed">
+                We help contractors book more jobs, get more leads &amp; earn more 5-star reviews without you lifting a finger.
+            </p>
             </div>
         </section>
 
@@ -308,13 +325,10 @@
                     </script>
 
                 </div>
-                <!-- Subheadline + CTA under the video -->
-                <p class="mt-6 text-base md:text-lg text-slate-600 text-center max-w-2xl mx-auto leading-relaxed">
-                    We help contractors book more jobs, get more leads &amp; earn more 5-star reviews without you lifting a finger.
-                </p>
-                <div class="mt-5 flex justify-center">
-                    <button class="vsl-cta-primary" data-cta-label onclick="document.getElementById('book').scrollIntoView({behavior:'smooth'})">
-                        <i class="fa-solid fa-calendar-days"></i> Free Strategy Call
+                <!-- CTA under the video -->
+                <div class="mt-6 flex justify-center">
+                    <button class="vsl-cta-primary" onclick="document.getElementById('book').scrollIntoView({behavior:'smooth'})">
+                        <i class="fa-solid fa-calendar-days"></i> Book a Call
                     </button>
                 </div>
             </div>
@@ -511,7 +525,7 @@
 
     <!-- STICKY MOBILE CTA BAR -->
     <div class="vsl-sticky-cta">
-        <a href="#book" data-cta-label><i class="fa-solid fa-calendar-days"></i> Free Strategy Call</a>
+        <a href="#book"><i class="fa-solid fa-calendar-days"></i> Book a Call</a>
     </div>
 
     <!-- FOOTER -->
@@ -776,11 +790,6 @@
     })();
     </script>
 
-
-    <script src="https://widgets.leadconnectorhq.com/loader.js"
-        data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js"
-        data-widget-id="6a0dfffb60140c84c19c01f6"
-        data-source="WEB_USER"></script>
 
     <!-- Meta Pixel Events -->
     <script>

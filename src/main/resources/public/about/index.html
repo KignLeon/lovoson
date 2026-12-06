@@ -278,22 +278,34 @@
 
                     <!-- Wistia Inline Responsive Embed -->
                     <script src="https://fast.wistia.com/player.js" async></script>
-                    <script src="https://fast.wistia.com/embed/202if6v81m.js" async type="module"></script>
+                    <script src="https://fast.wistia.com/embed/fcy1s93kue.js" async type="module"></script>
                     <style>
-                        wistia-player[media-id='202if6v81m']:not(:defined) {
-                            background: center / contain no-repeat url('https://fast.wistia.com/embed/medias/202if6v81m/swatch');
+                        wistia-player[media-id='fcy1s93kue']:not(:defined) {
+                            background: center / cover no-repeat url('/assets/vsl-v4-thumb.jpg');
                             display: block;
                             filter: blur(5px);
                             padding-top: 56.25%;
                         }
-                        wistia-player[media-id='202if6v81m'] {
+                        wistia-player[media-id='fcy1s93kue'] {
                             display: block;
                             width: 100%;
                             border-radius: 1rem;
                             overflow: hidden;
                         }
                     </style>
-                    <wistia-player media-id="202if6v81m" aspect="1.7777777777777777"></wistia-player>
+                    <wistia-player
+                        media-id="fcy1s93kue"
+                        aspect="1.7777777777777777"
+                        poster="https://www.lovoson.com/assets/vsl-v4-thumb.jpg"
+                    ></wistia-player>
+                    <script>
+                        (function () {
+                            var wp = document.querySelector("wistia-player[media-id='fcy1s93kue']");
+                            if (wp && window.location.origin && window.location.origin.startsWith('http')) {
+                                wp.setAttribute('poster', window.location.origin + '/assets/vsl-v4-thumb.jpg');
+                            }
+                        })();
+                    </script>
 
                 </div>
                 <!-- Subheadline + CTA under the video -->
